@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  vision-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vision-studio-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=False
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - DATABASE_URL=sqlite+aiosqlite:///./data/vision_studio.db
+      - SECRET_KEY=${SECRET_KEY:-vision-studio-secret-super-key-2026}
+    volumes:
+      - vision_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  vision_data:
+    driver: local
