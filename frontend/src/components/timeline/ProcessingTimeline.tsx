@@ -34,50 +34,7 @@ export const ProcessingTimeline: React.FC<ProcessingTimelineProps> = ({
     setTimeout(() => setCopiedLogs(false), 2000);
   };
 
-  const stages = trace?.stages || [
-    {
-      stage_name: 'Upload & Ingestion',
-      stage_index: 1,
-      duration_ms: 6.2,
-      status: 'completed',
-      details: 'Decoded JPEG/PNG bytes, validated buffer & MIME headers',
-      memory_mb: 120.4,
-    },
-    {
-      stage_name: 'Resize & Normalization',
-      stage_index: 2,
-      duration_ms: 12.8,
-      status: 'completed',
-      details: 'Affine transform to 640x640, float32 normalization [0, 1]',
-      memory_mb: 128.2,
-    },
-    {
-      stage_name: 'Model Inference Engine',
-      stage_index: 3,
-      duration_ms: 38.6,
-      status: 'completed',
-      details: 'YOLOv12 / Gemini Vision forward pass executed',
-      memory_mb: 145.0,
-    },
-    {
-      stage_name: 'NMS & Suppression',
-      stage_index: 4,
-      duration_ms: 8.4,
-      status: 'completed',
-      details: 'Non-Maximum Suppression at IoU=0.50, suppressed overlapping candidates',
-      memory_mb: 148.5,
-    },
-    {
-      stage_name: 'Layer Synthesis & Render',
-      stage_index: 5,
-      duration_ms: 4.2,
-      status: 'completed',
-      details: 'SVG overlays, bounding cards & heatmap textures compiled',
-      memory_mb: 152.0,
-    },
-  ];
-
-  const totalTime = trace?.total_latency_ms || 70.2;
+  const stages = trace?.stages || [];
 
   return (
     <div className="w-full bg-studio-900 border-t border-white/10 select-none z-30 transition-all duration-300">
@@ -93,11 +50,11 @@ export const ProcessingTimeline: React.FC<ProcessingTimelineProps> = ({
           </span>
           <span className="text-[11px] font-mono text-slate-400 bg-studio-950 px-2 py-0.5 rounded border border-white/5 flex items-center gap-1">
             <Clock className="w-3 h-3 text-cyan-400" />
-            <span>Total Latency: <strong className="text-white">{totalTime.toFixed(1)}ms</strong></span>
+            <span>Demo trace: <strong className="text-white">{trace ? 'Illustrative timings' : 'No run yet'}</strong></span>
           </span>
           <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
             <Zap className="w-3 h-3 text-emerald-400" />
-            <span>Device: {trace?.device || 'CPU (SIMD Accelerated)'}</span>
+            <span>Mode: {trace ? 'Local showcase' : 'Demo'}</span>
           </span>
         </div>
 
@@ -134,7 +91,11 @@ export const ProcessingTimeline: React.FC<ProcessingTimelineProps> = ({
             </div>
           </div>
 
-          {activeTab === 'graph' ? (
+          {!trace ? (
+            <p className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4 text-sm text-slate-300">
+              Run the showcase pipeline to view its steps. This demo does not load detection or segmentation model weights, and its sample timings are illustrative.
+            </p>
+          ) : activeTab === 'graph' ? (
             <VisionPipelineGraph />
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -200,12 +161,7 @@ export const ProcessingTimeline: React.FC<ProcessingTimelineProps> = ({
                 ? trace.logs.map((log, idx) => <div key={idx}>{log}</div>)
                 : (
                   <>
-                    <div>[0000.0ms] Initialized pipeline for media asset</div>
-                    <div>[0006.2ms] Decoded RGB buffer (800x600)</div>
-                    <div>[0019.0ms] Normalized tensor into memory</div>
-                    <div>[0057.6ms] Model inference forward pass complete</div>
-                    <div>[0066.0ms] NMS filtering complete</div>
-                    <div>[0070.2ms] Pipeline completed successfully</div>
+                    <div>No pipeline has run yet.</div>
                   </>
                 )}
             </pre>

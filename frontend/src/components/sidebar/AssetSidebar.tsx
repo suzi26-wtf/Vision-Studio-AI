@@ -227,10 +227,10 @@ export const AssetSidebar: React.FC<AssetSidebarProps> = ({
         <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
           <span className="flex items-center gap-1">
             <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="font-semibold text-slate-300">Active Architecture</span>
+            <span className="font-semibold text-slate-300">Showcase Mode</span>
           </span>
           <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 font-mono">
-            READY
+            DEMO
           </span>
         </div>
 
@@ -239,11 +239,11 @@ export const AssetSidebar: React.FC<AssetSidebarProps> = ({
           onChange={(e) => onChangeModel(e.target.value)}
           className="w-full bg-studio-800 border border-white/10 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-cyan-500 cursor-pointer"
         >
-          <option value="yolov12-nano">YOLOv12-Nano (Real-time Edge 38ms)</option>
-          <option value="gemini-2.0-flash">Gemini 2.0 Flash Vision (Multimodal)</option>
-          <option value="sam-2-vit-h">SAM 2 (Segment Anything ViT-H)</option>
-          <option value="paddle-ocr">PaddleOCR + Document Transformer</option>
-          <option value="florence-2-preview">Florence-2 (Unified Spatial)</option>
+          <option value="yolov12-nano">Local demo detections</option>
+          <option value="gemini-3.5-flash-lite">Gemini Vision (API key required)</option>
+          <option value="sam-2-vit-h">Local demo segmentation</option>
+          <option value="paddle-ocr">Local invoice OCR sample</option>
+          <option value="florence-2-preview">Florence-2 (provider required)</option>
         </select>
       </div>
     </aside>

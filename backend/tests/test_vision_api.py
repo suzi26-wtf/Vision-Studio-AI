@@ -79,6 +79,20 @@ async def test_ocr_and_tables(client: AsyncClient):
 
 
 @pytest.mark.asyncio
+async def test_ocr_does_not_reuse_invoice_results_for_other_images(client: AsyncClient):
+    media_res = await client.get("/api/v1/media")
+    samples = media_res.json()["samples"]
+    street_sample = next(s for s in samples if s["sample_category"] == "autonomous")
+
+    response = await client.post(f"/api/v1/vision/ocr/{street_sample['id']}")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["lines"] == []
+    assert data["tables"] == []
+    assert "Retail Invoice" in data["structured_text"]
+
+
+@pytest.mark.asyncio
 async def test_captioning_and_vqa(client: AsyncClient):
     media_res = await client.get("/api/v1/media")
     samples = media_res.json()["samples"]

@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </h1>
             <p className="text-[10px] text-slate-400 hidden sm:block">
-              Enterprise Vision Workspace • Detection, SAM 2, OCR & Multimodal
+              Local showcase • sample vision tools and Gemini integration
             </p>
           </div>
         </div>

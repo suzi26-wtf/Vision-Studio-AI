@@ -7,10 +7,12 @@
 [![React](https://img.shields.io/badge/React-19.2+-61DAFB.svg?style=flat&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6.svg?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4+-38B2AC.svg?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Gemini 2.0](https://img.shields.io/badge/Gemini_Vision-2.0_Flash-4285F4.svg?style=flat&logo=google&logoColor=white)](https://ai.google.dev)
+[![Gemini 3.5](https://img.shields.io/badge/Gemini_Vision-3.5_Flash--Lite-4285F4.svg?style=flat&logo=google&logoColor=white)](https://ai.google.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Enterprise AI Vision Workspace for Detection, OCR, Captioning, Segmentation & Visual Understanding**
+**Local vision showcase with optional Gemini powered captioning, Q&A, and object grounding**
+
+![Vision Studio local showcase](docs/screenshots/vision-studio.jpg)
 
 [Explore Live Canvas](#studio-walkthrough) • [System Architecture](#system-architecture) • [Features Matrix](#features-matrix) • [Recruiter Checklist](#recruiter-evaluation-guide) • [Quickstart](#getting-started)
 
@@ -96,6 +98,12 @@ Vision Studio AI includes 6 pre-seeded high-clarity vision assets ready for inst
 ---
 
 ## 🛠️ Technology Stack
+
+### Local Showcase Mode
+
+The bundled Vision Studio workspace uses deterministic local demo outputs for several vision tasks; it does not download YOLO, SAM 2, or PaddleOCR model weights. OCR sample results are only shown for the built-in Retail Invoice image. Gemini-powered captioning, visual Q&A, and prompted detection require a valid API key. When Gemini is unavailable, the app labels the caption fallback, returns a clear unavailable message for visual Q&A, and returns no prompted detections. Configure real model providers before using outputs for operational or forensic decisions.
+
+The default caption model is `gemini-3.5-flash-lite`. Google retired `gemini-2.0-flash` on June 1, 2026; see the [Gemini model deprecation schedule](https://ai.google.dev/gemini-api/docs/deprecations).
 
 ### Backend
 - **FastAPI**: Asynchronous REST API framework with automated OpenAPI documentation.

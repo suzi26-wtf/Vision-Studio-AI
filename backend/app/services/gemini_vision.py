@@ -18,7 +18,7 @@ logger = logging.getLogger("vision_studio.gemini")
 class GeminiVisionService:
     def __init__(self):
         self.api_key = settings.GEMINI_API_KEY
-        self.model_name = settings.DEFAULT_VISION_MODEL  # e.g., gemini-2.0-flash
+        self.model_name = settings.DEFAULT_VISION_MODEL
 
     def _has_valid_key(self) -> bool:
         return bool(
@@ -116,9 +116,9 @@ class GeminiVisionService:
         # Intelligent Fallback
         return CaptionResponse(
             media_id=media_id,
-            model="gemini-2.0-flash (Simulated Fallback)",
-            detailed_caption="An intricate composition captured with balanced exposure, sharp focal depth, and distinct foreground subjects contrasted against a structured ambient backdrop.",
-            concise_caption="High-clarity visual scene processed by Vision Studio AI multimodal engine.",
+            model="Local demo fallback (Gemini unavailable)",
+            detailed_caption="Live image captioning is unavailable. Configure a valid Gemini API key and model to analyze this image.",
+            concise_caption="Gemini image analysis is unavailable; this is a local demo fallback.",
             tags=[
                 "vision-studio",
                 "multimodal",
@@ -184,25 +184,14 @@ class GeminiVisionService:
             except Exception as e:
                 logger.warning(f"Failed parsing VQA JSON: {e}")
 
-        # Intelligent Fallback
         return VQAResponse(
             media_id=media_id,
             question=question,
-            answer=f"The queried subject '{question}' corresponds to prominent focal equipment detected in the central scene matrix.",
-            confidence=0.92,
-            reasoning="Visual pattern matches geometric and color signatures consistent with industrial and technical equipment.",
-            highlighted_region=BoundingBox(
-                id="vqa-roi-fallback",
-                label="Target Region",
-                confidence=0.92,
-                x=0.25,
-                y=0.20,
-                width=0.45,
-                height=0.50,
-                color="#f59e0b",
-                reasoning="Region exhibiting highest cross-attention score with user question tokens.",
-            ),
-            execution_time_ms=85.0,
+            answer="Live visual Q&A is unavailable. Configure a valid Gemini API key and model, then try again.",
+            confidence=0.0,
+            reasoning="No model result is available for this image.",
+            highlighted_region=None,
+            execution_time_ms=0.0,
         )
 
     async def prompted_detection(
@@ -263,28 +252,12 @@ class GeminiVisionService:
             except Exception as e:
                 logger.warning(f"Error parsing prompted detection JSON: {e}")
 
-        if not matches:
-            # Fallback zero-shot bounding box
-            matches.append(
-                BoundingBox(
-                    id="prompt-default-1",
-                    label=prompt,
-                    confidence=0.88,
-                    x=0.22,
-                    y=0.35,
-                    width=0.38,
-                    height=0.32,
-                    color="#8b5cf6",
-                    reasoning=f"Identified primary target area matching query tokens '{prompt}'.",
-                )
-            )
-
         return PromptedDetectionResponse(
             media_id=media_id,
             prompt=prompt,
             matches=matches,
             total_matches=len(matches),
-            execution_time_ms=195.0,
+            execution_time_ms=195.0 if response_text else 0.0,
         )
 
 

@@ -67,6 +67,21 @@ async def segment_objects(media_id: str, db: AsyncSession = Depends(get_db)):
 @router.post("/ocr/{media_id}", response_model=OCRResponse)
 async def extract_ocr(media_id: str, db: AsyncSession = Depends(get_db)):
     asset, image_bytes = await _get_asset_bytes(media_id, db)
+    if asset.sample_category != "invoice":
+        return OCRResponse(
+            media_id=media_id,
+            model="Local OCR showcase",
+            raw_text="",
+            structured_text=(
+                "The local OCR showcase is available for the Retail Invoice sample. "
+                "Configure an OCR provider to extract text from other images."
+            ),
+            lines=[],
+            tables=[],
+            total_words=0,
+            average_confidence=0.0,
+            execution_time_ms=0.0,
+        )
     return cv_engine.extract_ocr(media_id=media_id, image_bytes=image_bytes)
 
 

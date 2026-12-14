@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 
     # AI Providers
     GEMINI_API_KEY: str = ""
-    DEFAULT_VISION_MODEL: str = "gemini-2.0-flash"
+    DEFAULT_VISION_MODEL: str = "gemini-3.5-flash-lite"
 
     # Inference defaults
     CONFIDENCE_THRESHOLD: float = 0.45
